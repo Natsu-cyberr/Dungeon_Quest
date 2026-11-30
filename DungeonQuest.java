@@ -108,5 +108,6 @@ public class DungeonQuest {
         map[playerRow][playerCol] = PLAYER_TILE;
         stepCount++;
     }
+
 }
 
