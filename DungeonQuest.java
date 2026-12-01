@@ -109,5 +109,54 @@ public class DungeonQuest {
         stepCount++;
     }
 
+    // Does: prints the title, the controls and the legend that explains the map symbols.
+    // Written by: Rin Vattanak
+    static void printIntro() {
+        System.out.println("=====================================");
+        System.out.println("           DUNGEON QUEST");
+        System.out.println("=====================================");
+        System.out.println("Find the key (K), then reach the exit (E).");
+        System.out.println("Controls: W/A/S/D = move, H = drink potion, Q = quit");
+        System.out.println("@ you   # wall   M monster   P potion   K key   E exit");
+        System.out.println();
+    }
+
+    // Does: prints the map, one row per line, with a blank line above for readability.
+    // Written by: Rin Vattanak
+    static void printMap() {
+        System.out.println();
+        for (char[] row : map) {
+            System.out.println(new String(row));
+        }
+    }
+
+    // Does: prints the status line (HP, potions, keys, steps).
+    // Written by: Rin Vattanak
+    static void printStatus() {
+        System.out.println("HP: " + playerHp + "/" + MAX_PLAYER_HP + " | Potions: " + potionCount
+                + " | Keys: " + keyCount + " | Steps: " + stepCount);
+    }
+
+    // Does: prints the fight status line (monster HP, player HP, potions).
+    // Written by: Rin Vattanak
+    static void printFightStatus(int monsterType, int monsterHp) {
+        System.out.println(monsterNames[monsterType] + " HP: " + monsterHp
+                + "  |  Your HP: " + playerHp + "  |  Potions: " + potionCount);
+    }
+
+    // Does: shows the final map, then prints the win / death / quit message with the step count.
+    // Written by: Rin Vattanak
+    static void printEnding() {
+        printMap();
+        System.out.println();
+        if (hasWon) {
+            System.out.println("YOU ESCAPED THE DUNGEON in " + stepCount + " steps!");
+        } else if (playerHp <= 0) {
+            System.out.println("You have fallen... GAME OVER.");
+        } else {
+            System.out.println("You left the dungeon. Goodbye!");
+        }
+    }
+
 }
 
