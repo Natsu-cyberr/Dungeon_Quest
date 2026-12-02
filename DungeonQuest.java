@@ -158,5 +158,73 @@ public class DungeonQuest {
         }
     }
 
+    // Does: program entry. Builds the map, shows the intro, runs the game, shows the result.
+    // Written by: Sear Kimsan
+    public static void main(String[] args) {
+        createMap();
+        findPlayerStart();
+        printIntro();
+        playGame();
+        printEnding();
+    }
+
+    // Does: main game loop - draw, ask for input, act - until win, death or quit.
+    // Written by: Sear Kimsan
+    static void playGame() {
+        while (!hasWon && !hasQuit && playerHp > 0) {
+            printMap();
+            printStatus();
+            char choice = readValidChoice("Move (W/A/S/D), H = potion, Q = quit: ", "wasdhq");
+            handleChoice(choice);
+        }
+    }
+
+    // Does: runs one fight against a random monster type. Returns true if the monster
+    //       is beaten, false if the player ran away or died.
+    // Written by: Sear Kimsan
+    static boolean fightMonster() {
+        int monsterType = randomInRange(0, monsterNames.length - 1);
+        int monsterHp = monsterStartHp[monsterType];
+        System.out.println();
+        System.out.println("*** A " + monsterNames[monsterType] + " attacks! ***");
+        while (monsterHp > 0 && playerHp > 0) {
+            printFightStatus(monsterType, monsterHp);
+            char choice = readValidChoice("[F]ight, [H] potion or [R]un? ", "fhr");
+            if (choice == 'r') {
+                System.out.println("You run away!");
+                monsterAttacks(monsterType);
+                return false;
+            }
+            if (choice == 'f') {
+                monsterHp -= playerAttacks(monsterType);
+            } else if (!drinkPotion()) {
+                continue;                      // no potion / full HP: no turn used
+            }
+            if (monsterHp > 0) {
+                monsterAttacks(monsterType);
+            }
+        }
+        if (playerHp > 0) {
+            System.out.println("You defeated the " + monsterNames[monsterType] + "!");
+        }
+        return playerHp > 0;
+    }
+
+    // Does: the player hits the monster for random damage and returns that damage.
+    // Written by: Sear Kimsan
+    static int playerAttacks(int monsterType) {
+        int damage = randomInRange(PLAYER_MIN_DAMAGE, PLAYER_MAX_DAMAGE);
+        System.out.println("You hit the " + monsterNames[monsterType] + " for " + damage + ".");
+        return damage;
+    }
+
+    // Does: the monster of the given type attacks the player for random damage.
+    // Written by: Sear Kimsan
+    static void monsterAttacks(int monsterType) {
+        int damage = randomInRange(1, monsterMaxDamage[monsterType]);
+        playerHp -= damage;
+        System.out.println("The " + monsterNames[monsterType] + " hits you for " + damage + ".");
+    }
+
 }
 
