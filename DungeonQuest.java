@@ -228,6 +228,71 @@ public class DungeonQuest {
         playerHp -= damage;
         System.out.println("The " + monsterNames[monsterType] + " hits you for " + damage + ".");
     }
+    // Does: reads one line and only accepts a single letter that is in 'validLetters'.
+    //       Empty lines, words and wrong letters just ask again - it cannot crash.
+    // Written by: Kong Vanndethhanarath
+    static char readValidChoice(String prompt, String validLetters) {
+        while (true) {
+            System.out.print(prompt);
+            if (!input.hasNextLine()) {
+                System.exit(0);               // input closed - stop cleanly
+            }
+            String line = input.nextLine().trim().toLowerCase();
+            if (line.length() == 1 && validLetters.indexOf(line.charAt(0)) >= 0) {
+                return line.charAt(0);
+            }
+            System.out.println("Please type one of: " + validLetters.toUpperCase());
+        }
+    }
+
+    // Does: turns a menu letter into an action (quit, potion, or a move direction).
+    // Written by: Kong Vanndethhanarath
+    static void handleChoice(char choice) {
+        int rowChange = 0;
+        int colChange = 0;
+        if (choice == 'q') {
+            hasQuit = true;
+            return;
+        }
+        if (choice == 'h') {
+            drinkPotion();
+            return;
+        }
+        if (choice == 'w') rowChange = -1;
+        if (choice == 's') rowChange = 1;
+        if (choice == 'a') colChange = -1;
+        if (choice == 'd') colChange = 1;
+        movePlayer(rowChange, colChange);
+    }
+    // Does: returns true if the row and column are inside the map array (prevents index errors).
+    // Written by: Kong Vanndethhanarath
+    static boolean isInsideMap(int row, int col) {
+        return row >= 0 && row < map.length && col >= 0 && col < map[row].length;
+    }
+
+    // Does: drinks a potion (+10 HP, never above max). Returns false (and keeps the potion)
+    //       if you have none or your HP is already full.
+    // Written by: Kong Vanndethhanarath
+    static boolean drinkPotion() {
+        if (potionCount == 0) {
+            System.out.println("You have no potions!");
+            return false;
+        }
+        if (playerHp == MAX_PLAYER_HP) {
+            System.out.println("Your HP is already full - the potion is saved.");
+            return false;
+        }
+        potionCount--;
+        playerHp = Math.min(MAX_PLAYER_HP, playerHp + POTION_HEAL);
+        System.out.println("You drink a potion. HP is now " + playerHp + ".");
+        return true;
+    }
+
+    // Does: returns a random whole number from min to max, both included.
+    // Written by: Kong Vanndethhanarath
+    static int randomInRange(int min, int max) {
+        return min + (int) (Math.random() * (max - min + 1));
+    }
 
 }
 
