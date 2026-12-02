@@ -125,8 +125,11 @@ public class DungeonQuest {
     // Written by: Rin Vattanak
     static void printMap() {
         System.out.println();
-        for (char[] row : map) {
-            System.out.println(new String(row));
+        for (int row = 0; row < map.length; row++) {
+            for (int col = 0; col < map[row].length; col++) {
+                System.out.print(map[row][col]);
+            }
+            System.out.println();
         }
     }
 
